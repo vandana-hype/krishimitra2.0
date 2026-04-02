@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Result - KrishiMitra</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">🌿</div>
+      <h1>KrishiMitra</h1>
+      <p>Smart Farming Advisory System</p>
+    </div>
+    <div class="card">
+
+      {% if error %}
+      <div class="error-box">
+        <div class="error-icon">⚠️</div>
+        <h3>Invalid Image</h3>
+        <p>{{ error_msg }}</p>
+        <img src="/{{ image_path }}" class="leaf-img" alt="Uploaded">
+        <a href="/" class="btn">🔄 Try Again</a>
+      </div>
+      {% endif %}
+
+      {% if result %}
+      <h3>Detection Result</h3>
+
+      <div class="image-section">
+        <img src="/{{ image_path }}" class="leaf-img" alt="Leaf">
+        <p class="image-label">Uploaded Leaf Image</p>
+      </div>
+
+      <div class="result-box">
+        <div class="result-row">
+          <span class="result-label">🌿 Disease:</span>
+          <span class="result-value">{{ disease }}</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">📊 Confidence:</span>
+          <span class="result-value confidence">{{ confidence }}%</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">⚠️ Severity:</span>
+          <span class="result-value severity-badge severity-{{ severity|lower|replace(' ','') }}">
+            {{ severity }}
+          </span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">💨 How it spreads:</span>
+          <span class="result-value">{{ spread }}</span>
+        </div>
+      </div>
+
+      <div class="simple-box">
+        <h3>🌾 What This Means for Your Crop</h3>
+        <p>{{ simple }}</p>
+      </div>
+
+      <div class="remedy-box">
+        <h3 class="remedy-title">💊 What To Do — Step by Step</h3>
+        {% for step in steps %}
+        <div class="step-item">
+          <span class="step-dot">✅</span>
+          <span>{{ step }}</span>
+        </div>
+        {% endfor %}
+      </div>
+
+      <a href="/" class="btn">🔄 Detect Another Leaf</a>
+      {% endif %}
+
+    </div>
+    <div class="footer">
+      <p>KrishiMitra — Helping farmers with AI</p>
+    </div>
+  </div>
+</body>
+</html>

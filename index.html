@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KrishiMitra - Crop Disease Detection</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">🌿</div>
+      <h1>KrishiMitra</h1>
+      <p>Smart Farming Advisory System</p>
+    </div>
+    <div class="card">
+      <h3>Crop Disease Detection</h3>
+      <p class="subtitle">Upload a clear photo of the affected leaf to detect disease instantly</p>
+      <form action="/predict" method="POST" enctype="multipart/form-data">
+        <div class="upload-box">
+          <div class="upload-icon">📷</div>
+          <p class="upload-text">Click to upload leaf image</p>
+          <input type="file" name="file" id="fileInput"
+                 accept="image/*" required>
+          <img id="preview" src="" alt="Preview">
+        </div>
+        <button type="submit" class="btn">🔍 Detect Disease</button>
+      </form>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <span>Upload leaf photo</span>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <span>AI detects the disease</span>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <span>Get step by step remedy</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <p>KrishiMitra — Helping farmers with AI</p>
+    </div>
+  </div>
+  <script>
+    document.getElementById('fileInput').addEventListener('change', function(e) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = document.getElementById('preview');
+        img.src = reader.result;
+        img.style.display = 'block';
+        document.querySelector('.upload-icon').style.display = 'none';
+        document.querySelector('.upload-text').style.display = 'none';
+      };
+      reader.readAsDataURL(e.target.files[0]);
+    });
+  </script>
+</body>
+</html>
